@@ -1,0 +1,86 @@
+.studio [hidden]{display:none!important}
+.studio .container{width:min(1220px,94%)}
+.studio header>.row{gap:25px}
+.deskTitle{padding-left:25px;border-left:1px solid #445167;font-size:15px;font-weight:560}
+.deskTitle svg{color:var(--gold)}
+.studio .home{margin-left:auto;font-size:13px;color:#d6deeb}
+.deskHeading{justify-content:space-between;margin-bottom:18px}
+.deskHeading h1{font-size:26px;letter-spacing:-1px}
+.deskGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:20px;align-items:start}
+.studioStack{display:grid;gap:17px;min-width:0}
+.studioStack>*{min-width:0}
+.studioCard{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:21px}
+.studioCard p,.cameraPanel p{font-size:13px}
+.studio button{font-size:13px}
+.studio button:disabled{opacity:.5}
+.outline{min-height:38px;border:1px solid #d3dae5;padding:0 13px;border-radius:8px;background:#fff}
+.outline:enabled:hover,.scoreKeys button:enabled:hover,.sourceBar button:enabled:hover{background:#e6efff;color:#124cb3}
+.cameraPanel{background:white}
+.cameraPanel p{padding:0 18px 15px}
+.sourceBar{gap:10px;padding:11px 16px}
+.sourceBar button{height:36px;padding:0 11px;border-radius:8px}
+.sourceBar svg{width:18px}
+.sourceBar button:first-child{background:#e8f1ff;color:var(--blue)}
+.sourceBar button:last-child{margin-left:auto}
+.monitor{background:#081120;position:relative;display:grid;place-items:center;min-height:140px}
+.imageFrame{position:relative;width:fit-content;max-width:100%;line-height:0}
+.imageFrame video{display:block;max-width:100%;max-height:62vh;width:auto;height:auto}
+.selection{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.selection.drawing{cursor:crosshair;touch-action:none;pointer-events:auto;outline:2px solid #ffca53;outline-offset:-2px}
+.selection div{position:absolute;border:2px dashed #ffcf65;box-shadow:0 0 0 3000px #0003}
+.standby{aspect-ratio:16/9;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;color:white;padding:24px;background:radial-gradient(ellipse at center,#1b3150 0%,#0d1729 70%)}
+.standby span{color:#b4c1d6;font-size:13px;line-height:1.5}
+.standby svg{color:#ffca53}
+.recording{position:absolute;top:14px;left:14px;color:white;background:#ce2641;border-radius:6px;padding:6px 9px;font-size:12px}
+.sourceTools{padding:13px 20px;min-height:62px;font-size:13px;color:#425369;flex-wrap:wrap}
+.sourceTools span{margin-right:auto}
+.sourceTools select{max-width:100%;width:180px;border:1px solid #cbd6e7;border-radius:6px;font:inherit;color:inherit;padding:7px;margin-right:auto}
+.sourceTools label+label{margin-left:auto!important}
+.studio label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;font-size:13px;font-weight:550}
+.studio input[type=checkbox]{display:inline-block;width:17px;height:17px;flex-shrink:0;accent-color:var(--blue);margin:0}
+.record{background:#cc2540;color:white;border-radius:8px;min-height:38px;padding:0 14px;margin-left:6px}
+.record:enabled:hover{background:#a7132b}
+.studio .modes{gap:4px;background:#f1f4f8;border-radius:9px;padding:4px}
+.modes button{flex:1;height:38px;color:#576379;border-radius:7px}
+.modes button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #15294a20}
+.scanButtons{gap:18px;flex-wrap:wrap}
+.scanButtons .primary{margin-left:auto}
+.readerStatus{border-top:1px solid var(--line);padding-top:12px}
+.bug{display:flex;align-items:stretch;background:#101c32;border-radius:.55em;overflow:hidden;color:white;font-size:14px;font-weight:570;max-width:100%;width:fit-content;min-height:3.5em}
+.bug>*{padding:.55em .75em;display:flex;align-items:center;overflow-wrap:anywhere}
+.bug strong{background:#1559c6;font-weight:750}
+.bug b{font:700 1.55em 'Barlow Condensed',sans-serif;color:#fff;padding:.35em .45em;white-space:nowrap}
+.bug span:first-of-type{color:#d1def3;white-space:nowrap;padding-left:.25em}
+.bug span:last-child{color:#102040;background:#ffce64;white-space:normal;padding:.55em .7em;margin-left:auto}
+.studio .bug{width:100%}
+.overlayBody,.overlayBody body{background:transparent!important;overflow:hidden}
+.overlayOutput{position:fixed;bottom:6%;left:5%;right:5%}
+.overlayOutput .bug{font-size:clamp(16px,1.65vw,52px);box-shadow:0 .3em .6em #0003}
+.scoreHeading,.updates>div,.innings,.proposal .row{justify-content:space-between}
+.scoreHeading button,.innings button,.clip button{color:var(--blue)}
+.ink{color:#14243f}
+.scoreKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.scoreKeys button{border:1px solid var(--line);min-height:43px;background:#f6f8fa;border-radius:8px;font-size:15px;font-weight:700}
+.scoreKeys .keyW{background:#fff0f3;color:#c11936}
+.scoreKeys .key6,.scoreKeys .key4{background:#e8f1ff;color:#104eae}
+.scoreKeys .keyWd,.scoreKeys .keyNb{font-size:13px;color:#79520a;background:#fff6df}
+.proposal{padding:13px;background:#fff5d8;border-radius:10px;font-size:13px}
+.proposal .row{margin-top:10px}
+.updates>div,.clip{padding-top:11px;border-top:1px solid var(--line);font-size:13px}
+.clip span{margin-right:auto}
+.clip button:last-child{color:#a22641}
+.publish input{font-size:13px}
+.scoreEdit label{flex:1;min-width:0}
+@media(max-width:930px){
+.deskGrid{grid-template-columns:1fr}.studioStack{display:contents}.cameraPanel{grid-row:1}.studioStack:last-child>section:first-child{grid-row:2}.detector{grid-row:3}.publish{grid-row:4}
+}
+@media(max-width:650px){
+.studio header>.row{gap:10px}.deskTitle{font-size:12px;padding-left:10px}.deskTitle svg,.studio .home svg{display:none}
+.studio .home{font-size:11px}.deskHeading h1{font-size:21px}.deskHeading{margin-bottom:12px}
+.studioCard{padding:15px;gap:12px}.studio button{font-size:12px}.deskGrid{gap:12px}
+.sourceBar{padding:7px 9px;justify-content:space-between;gap:4px}.sourceBar button{padding:0 6px;gap:5px}.sourceBar svg{width:15px}
+.sourceTools{padding:10px;gap:8px}.record{margin:0;padding:0 10px}.standby{gap:9px}
+.sourceTools span{font-size:12px}.scanButtons{gap:12px}.scanButtons button{padding:0 8px}
+.studio .bug{font-size:13px}.clip{flex-wrap:wrap}.scoreKeys button{font-size:14px;min-height:39px}
+}
+@media(max-width:380px){.studio .logo img,.sourceBar svg{display:none}.scanButtons .primary{width:100%}.bug>*{padding-inline:.4em}.sourceTools label+label{margin-left:0!important}}

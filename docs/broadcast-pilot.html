@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Krikbuzz Studio | A one-match broadcast pilot</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#14243c;print-color-adjust:exact}
+main{width:210mm;min-height:297mm;padding:10mm 14mm;position:relative;border-top:8px solid #1456bb}
+header,footer,.brand{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #dce4ed;padding-bottom:14px}
+.brand{font:bold italic 25px Arial;letter-spacing:-1.3px;gap:8px;color:#101d31}
+.brand img{width:37px;background:#101d31;border-radius:7px;padding:3px}
+header small,footer{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px;color:#215197}
+h1{font-size:39px;line-height:1.05;letter-spacing:-1.6px;margin:20px 0 10px;max-width:670px}
+p{margin:0;color:#42536b}
+.lead{font-size:17px;line-height:1.4;max-width:654px}
+.demo{margin:20px 0 17px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+figure{margin:0}figure img{display:block;width:100%;border:1px solid #dce4ed;border-radius:8px}
+figcaption{font-size:11px;margin-top:6px;color:#5b677a}
+h2{font-size:20px;line-height:1.15;margin:0 0 12px;letter-spacing:-.5px}
+h3{font-size:15px;margin:10px 0 2px}
+.demo p{font-size:14px}
+.pilot{border-top:1px solid #dce4ed;padding-top:17px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:25px;font-size:14px}
+.cols b{display:block;margin-bottom:4px}
+.invite{background:#101e35;padding:17px 21px;margin:20px 0;border-left:5px solid #ffcb51;color:white;font-size:15px}
+.invite strong{display:block;color:#ffcb51;font-size:18px;margin-bottom:3px}
+footer{font-size:10px;color:#5a6b81;letter-spacing:1px}
+</style></head>
+<body><main>
+<header><div class="brand"><img src="../public/mark.svg" alt="">Krikbuzz Studio</div><small>Production pilot · Cricket</small></header>
+<h1>From the ground scoreboard to a live broadcast graphic</h1>
+<p class="lead">Give a regional cricket production crew a second way to update the score on screen. A camera reads the board, a scorer checks exceptions, and a browser overlay carries the approved score into the production preview.</p>
+<div class="demo">
+<figure><img src="studio.png" alt="Krikbuzz Studio with the local test pattern and scoring controls"><figcaption>Operator view using a synthetic test feed.</figcaption></figure>
+<section><h2>How the operator works</h2>
+<h3>Frame the scoreboard</h3>
+<p>Select the score in a fixed camera view. Three matching readings can update runs and wickets automatically if confidence and score checks pass.</p>
+<h3>Keep a scorer in control</h3>
+<p>When only the field is visible, the prototype flags possible sixes and wides. A scorer reviews each signal and enters other events manually.</p>
+<h3>Preview the graphic</h3>
+<p>Open a transparent overlay in an OBS browser source. Undo corrections from the desk. Camera recordings stay on the operator’s device.</p>
+</section></div>
+<section class="pilot">
+<h2>One match, off air, alongside the official scorer</h2>
+<div class="cols"><div><b>What the crew provides</b><p>A permitted match feed, a scorer and a preview workstation. Keep the existing graphics on air while the prototype runs in parallel.</p></div>
+<div><b>What we measure</b><p>Compare each update with the official log. Report missed and incorrect changes, time to screen, manual interventions and recording gaps.</p></div></div>
+</section>
+<p style="font-size:14px;margin-top:15px"><b style="color:#14243c">Pilot report.</b> After the match, review the discrepancies with the scorer and identify which camera angles and score formats are suitable for a supervised trial. Use those results to scope a per-match service.</p>
+<div class="invite"><strong>Start with a 20-minute technical rehearsal</strong>Bring a short clip and your graphics operator. We’ll check readability, agree on acceptance criteria and decide whether to schedule a one-match pilot.</div>
+<footer><span>Krikbuzz Studio</span><span>Prototype · Field validation pending</span></footer>
+</main></body></html>
