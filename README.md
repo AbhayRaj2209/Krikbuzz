@@ -1,119 +1,129 @@
 # Krikbuzz Live
 
-A mobile cricket match centre with real-world scores and an interactive India vs Australia T20 simulator. The demo starts mid-innings, delivers a ball every 2.7 seconds and loops after the chase. Each new match gets a new round number and carries on the same sequence.
+A cricket match centre you can run on your own computer. Follow a live India vs Australia T20 ball by ball, predict overs, chat with other fans, ask questions about the match, and check real scores from around the world. There is also a **Broadcast Studio** that reads a scoreboard from a camera and sends the score to a live TV graphic.
 
-[Desktop preview](docs/desktop.png) · [Mobile preview](docs/mobile.png) · [Real match preview](docs/scores.png)
+![Desktop preview](docs/desktop.png)
 
-## Run locally
+[Mobile](docs/mobile.png) · [Live scores](docs/scores.png) · [Fan chat](docs/match-chat.png) · [Studio](docs/studio.png)
 
-Use Node 22.14+ and npm. The project uses Node’s built-in SQLite and TypeScript support. Node 22 may print experimental warnings.
+## Features
+
+- **Live simulated match.** A new ball every 2.7 seconds. When the chase ends, a fresh match starts.
+- **Commentary, scorecard and charts.** Ball-by-ball commentary, a full scorecard, and Manhattan and worm charts.
+- **Predict the over.** Sign up, then guess how many runs the next over will go for. Earn points and climb the leaderboard.
+- **Fan chat.** Real-time chat for every match, with abuse filtering and rate limits.
+- **Ask the match.** Ask things like "Who is the top scorer?" followed by "What is his strike rate?" The numbers are calculated from the recorded balls, so the AI can't make them up.
+- **Real scores.** Live fixtures from ESPNcricinfo, with search, favourites and sharing.
+- **Works offline.** Installable as an app. If your connection drops, you still see the last score, and missed balls replay when you reconnect.
+- **Wicket alerts.** Optional push notifications.
+- **Broadcast Studio.** Reads a scoreboard from video, spots umpire signals, records clips and publishes a score overlay for OBS.
+
+## Quick start
+
+You need **Node.js 22.14 or newer**.
 
 ```sh
-npm ci
-npm run setup:ai
-npm run build
-npm start
+npm ci              # install packages
+npm run setup:ai    # optional: download the local AI model (491 MB)
+npm run build       # build the app
+npm start           # start the server
 ```
 
-Open [localhost:3000](http://localhost:3000). For development, use `npm run dev` instead of the build and start commands. Use the production build for offline caching and push alerts. The server binds to loopback by default.
+Open **http://localhost:3000**.
 
-- **Local AI** uses the optional `local-ai/` package and [Qwen2.5 0.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF). Setup downloads the CPU runtime and verifies the 491 MB model under `data/`. The local model requires no account or API key.
-- **Hosted AI** can replace local inference. Skip setup and set `LLM_KEY`, `LLM_URL` and `LLM_MODEL` in a copy of `.env.example` named `.env`. The endpoint must accept OpenAI-compatible chat completions. This sends prompts, including chat content and questions, to that provider.
-- **Rules mode** keeps the match usable if no model loads. Check `matches[0].ai` at [the matches endpoint](http://localhost:3000/api/matches) for the configured mode. Use local or hosted AI for the evaluation.
-- **Admin** is optional. Set a new `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` before starting. They create one admin on first boot. Changing the environment later does not reset passwords or promote an existing fan. All public signups are fans.
-- **Storage** defaults to `data/krikbuzz.sqlite`. Keep the directory on persistent local disk. It contains private data, VAPID keys, and the downloaded model. It is ignored by Git along with environment files.
+For development with auto-reload, run `npm run dev` instead of `build` and `start`. Offline mode and push alerts only work with the production build.
 
-## Ask the match
+### Settings (optional)
 
-Open **Ask the match** from the demo header, a live fixture or the Studio desk. The latest 24 exchanges for each match and viewer stay in this tab’s session storage. Reopen the panel to continue or use **Clear conversation**. Voice input depends on the browser.
+The app works with no setup. To change something, copy `.env.example` to `.env` and fill in what you need:
 
-In the demo, try “Who is the top scorer?” followed by “What is his strike rate?” You can ask for a recap, a batter against a bowler, the powerplay, the last 12 deliveries, over 7, ball 3.2, a partnership, the target or the result. The score below each reply identifies the point in play used to answer it. **Previous match** opens a completed round from SQLite. An open conversation stays on its original round when the simulator loops.
+| Setting | What it does |
+| --- | --- |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates one admin account the first time the server starts |
+| `LLM_URL`, `LLM_MODEL`, `LLM_KEY` | Uses a hosted AI (any OpenAI-compatible API) instead of the local model. Chat messages and questions are sent to that provider. |
+| `CRICKET_API_KEY` | Uses [CricketData](https://cricketdata.org/live-cricket-score-api/) for real scores instead of ESPNcricinfo |
+| `REDIS_URL` | Runs more than one server process together |
+| `PORT`, `HOST`, `DB_PATH` | Server port, address and database location |
 
-The demo resolves player and over references against recorded deliveries. The model selects a statistic, and code calculates the answer. Questions can be misunderstood. A real fixture uses the provider’s latest snapshot, which may be delayed. Studio answers locally from the approved scoreboard. Neither has the demo’s delivery history.
+Never commit `.env`. Git already ignores it.
+
+**AI modes:** the app uses the local model if it's installed, a hosted AI if you configure one, and otherwise simple built-in rules so it keeps working.
+
+**Your data** is stored in `data/`: the database, push notification keys and the AI model. Git ignores this folder.
+
+## How to try it
+
+1. **Watch the match.** Open two browser windows and see the same balls arrive in both.
+2. **Predict.** Sign up, pick a run range for the next over and lock it in. The leaderboard updates when the over ends.
+3. **Chat.** Send a message in one window and see it appear in the other. Try something rude to see moderation block it.
+4. **Ask.** Click **Ask the match** and try "Who is the top scorer?", "How many sixes so far?" or "Give me a recap". Ask about the weather and it politely declines.
+5. **Go offline.** In DevTools, set the tab to offline and reload. The saved score still shows. Turn the network back on and the missed balls catch up.
+6. **Real scores.** Open **Live scores** to search, favourite and share real fixtures.
 
 ## Broadcast Studio
 
-Open [Studio](http://localhost:3000/?studio) in a current desktop Edge or Chrome browser. No additional API key is needed. [Operator preview](docs/studio.png) · [One-match pilot proposal](docs/Krikbuzz-Broadcast-Pilot.pdf) · [Outreach draft](docs/broadcaster-outreach.md)
+Open **http://localhost:3000/?studio** in desktop Chrome or Edge.
 
-1. Select **Test feed**, enable **Auto-apply**, then choose **Start reading**. The synthetic scoreboard changes every seven seconds. The text recognizer reads the same video pixels you see. Use **Reset match** before testing a new source.
-2. For a ground camera or capture card, select **Camera** on localhost or HTTPS and grant browser access. Audio is off by default. When multiple cameras are available, choose the input after opening the first one. Alternatively select **Video file** for a permitted recording.
-3. In **Scoreboard reader**, drag **Select area** over a single line such as `86/2 10.4` or `86-2`. Three matching readings are required. Automatic mode also checks the model confidence and the change in runs, wickets and balls. Large jumps and corrections require review. Overs stay unknown if absent. A stable but incorrect read is still possible. Keep a scorer monitoring the output.
-4. For field footage, switch to **Umpire signals** and frame one front-facing umpire. Start with arms down and then hold the signal. Both arms up suggests a six. Both arms extended sideways suggests a wide. Confirm or dismiss each suggestion. The wide shortcut adds one extra. Use **Match settings** to correct additional runs. Singles, other boundaries, wickets and uncertain calls need operator input. This prototype does not track the ball or infer every delivery.
-5. **Start recording** saves the raw camera feed in chunks in this browser's IndexedDB. Stop the recording, download it and verify playback. Storage capacity, encoding support and battery life vary. Use short clips during the pilot and keep a separate production recorder. Removing a clip deletes the browser copy. Exported files are independent.
-6. Sign in and **Publish score**. Paste the resulting read-only URL into an OBS browser source on the same machine, e.g. a 1920 × 1080 transparent layer. Only score data goes to the server. To keep the overlay current leave the desk open. Anyone with that link can view the score until **Stop overlay** revokes access. Closing the desk alone leaves the last stored score available. After reopening choose **Resume** to sync changes. Use an off-air preview first.
+1. **Test it:** pick **Test feed**, turn on **Auto-apply**, then click **Start reading**. The reader picks up score changes from the video.
+2. **Real camera:** pick **Camera** or **Video file**, then drag **Select area** over the score, for example `86/2 10.4`.
+3. **Umpire signals:** frame one umpire facing the camera. Both arms up suggests a six, and arms out sideways suggests a wide. You confirm each suggestion.
+4. **Record:** **Start recording** saves clips in your browser. Download them when you're done.
+5. **Go on air:** sign in and click **Publish score**. Paste the link into an OBS browser source. **Stop overlay** turns the link off.
 
-**Storage and models.** The desk keeps recent changes in the current tab. SQLite holds the published scoreboard, account and revision number. Recordings remain on the operator's device. The server serves [Tesseract.js](https://github.com/naptha/tesseract.js) recognition assets and the [Google MediaPipe Pose Landmarker Lite model](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) from local files. The scoring logic uses only body landmarks in the selected region. There is no face recognition or external video analysis.
-
-## Live scores
-
-Go to [Live scores](http://localhost:3000/#scores) to search by team, favourite a match, open its chat or share its score. Favourites stay in the current browser. Every fixture has its own chat room with the demo's authentication, moderation and throttling.
-
-The default local reader uses [ESPNcricinfo RSS](https://www.cricinfo.com/ci/content/rss/feeds_rss_cricket.html) without a key. It checks for new snapshots every two minutes while open. The timestamp is the feed publication time. A star next to a score marks the batting team. Open **Scorecard** for provider details. If a fetch fails, cached results are labelled as saved. For a public deployment, use a provider with suitable publishing rights.
-
-For [CricketData current matches](https://cricketdata.org/live-cricket-score-api/), get a [provider key](https://cricketdata.org/signup.aspx) and add `CRICKET_API_KEY` to the server's `.env`. Restart the server. This switches providers and includes overs, venue, format and results where available. The time shown is the retrieval time. `CRICKET_REFRESH_SECONDS` defaults to 900 for this provider. Set it to fit your request allowance. Each server instance shares one cached request between all clients.
-
-Both integrations supply snapshots. They cannot reliably identify every delivery, lock an over before the first ball, or reconstruct a missed wicket. Ball-by-ball analysis, predictions, commentary and push alerts stay on the labelled demo.
-
-## Try the match
-
-1. Open two browser windows. Compare the ball numbers as the match progresses. Open **Charts** for a Manhattan of runs per over and a worm of both innings against the target, with wickets marked. Go offline in one window, wait a few balls, and reconnect.
-2. Sign up, choose a run range, and lock it. On phones, use **Predict**. Watch the leaderboard after the predicted over finishes. The mobile trophy opens the rankings.
-3. Post a message from **Fan chat**. Check the other window, then try an insult to see a moderation rejection.
-4. Use the sparkle button to ask “Who is the top scorer?” or “How many sixes so far?” Try a weather question to see the refusal.
-5. Reload offline after visiting online to view the saved scorecard. Voice requires a browser with speech recognition and microphone access. The bell subscribes to Web Push on supported browsers over localhost or HTTPS. Configure `VAPID_SUBJECT` with a real contact before deployment.
+Large or unusual score changes always wait for a person to approve them. Video never leaves your computer; only the score is sent to the server. See the [pilot proposal](docs/broadcast-pilot.html) for how this could be trialled with a real production.
 
 ## Tests
 
-| Command | Coverage |
+| Command | What it checks |
 | --- | --- |
-| `npm test` | Rules, innings rollover, AI guardrails, login lockout and an isolated HTTP/WebSocket contract suite. CI runs it with the format check and build on every push. |
-| `npm run test:studio` | Built studio with a synthetic Edge camera, recording, playback, OCR on a changing test pattern, pose model loading, operator controls and a second browser as the overlay viewer |
-| `npm run test:ui` | Built client in headless Edge at five widths, account flows, predictions, chat, questions, offline reload and reconnect. Run the build first. Set `BROWSER=chrome` for installed Chrome. |
-| `npm run test:live` | Against a running app, opens 50 clients, checks 200 ordered deliveries under one second and reconnects for replay. Use the server host to avoid clock skew. Override `TEST_URL` to change the base URL. |
-| `npm run test:redis` | Two independent app instances using a shared SQLite file. Set `TEST_REDIS_URL` to a dedicated Redis instance before running. |
+| `npm test` | Cricket rules, predictions, AI safety, login and the full API |
+| `npm run test:ui` | The app in a headless browser at 5 screen sizes (run `npm run build` first) |
+| `npm run test:studio` | The Broadcast Studio end to end: camera, recording, OCR, pose model and overlay |
+| `npm run test:live` | 50 fans connected at once to a running server, with balls arriving in order |
+| `npm run test:redis` | Two servers sharing one match (needs `TEST_REDIS_URL`) |
+
+GitHub Actions checks formatting, builds the app and runs `npm test` on every push.
+
+## Project structure
+
+```
+client/      React app: scoreboard, commentary, chat, predictions, charts
+  studio/    Broadcast Studio: video, OCR, pose detection, recording, overlay
+server/      Express API, WebSockets, SQLite database, simulator, AI, login
+shared/      Cricket rules and types used by both client and server
+public/      Icons, artwork, app manifest and offline service worker
+local-ai/    Optional local AI model runner
+tests/       API, browser, Studio, load and Redis tests
+docs/        Screenshots and broadcast pilot material
+```
 
 ## API
 
-The demo match ID is `demo`. Authenticated requests use `Authorization: Bearer <token>`. Overs and innings in requests are one-based. The 8th over is displayed as 7.1 through 7.6 in commentary.
+The demo match ID is `demo`. Send your login token as `Authorization: Bearer <token>`.
 
-| Request | Body or result |
+| Request | What it does |
 | --- | --- |
-| `GET /api/health` | `{"status":"ok"}` |
-| `POST /api/studio` | Publish a score using a signed-in account. Returns a new overlay ID and revision. |
-| `GET /api/studio/:id` | Read the overlay score. Subscribe with `/ws?matchId=<id>` for subsequent changes. |
-| `PUT /api/studio/:id`, `DELETE /api/studio/:id` | Owner-only update with `{score,revision}`, or stop and revoke the link. |
-| `GET /api/scores` | Real fixtures, provider, timestamp, cache freshness and next check |
-| `GET /api/matches/:id/chat`, `POST /api/matches/:id/chat` | Chat for a fixture returned by the scores endpoint. Use `/ws?matchId=<id>` for updates. |
-| `POST /api/auth/signup` | `{email,password,name}` returns a token and public user |
-| `POST /api/auth/login` | `{email,password}` returns a token and public user. Eight failures for one email from one address return HTTP 429 for 15 minutes. |
-| `GET /api/auth/me`, `POST /api/auth/logout` | Read or revoke the current session |
-| `GET /api/matches` | List with live totals, sequence, AI mode and `nextOver` |
-| `GET /api/matches/demo` | Current round, recent chat, rankings and summaries |
-| `GET /api/matches/demo/balls?since=42` | Ordered `balls` after sequence 42 across rounds |
-| `WS /ws?matchId=demo&since=42` | Replay, followed by live events. Filter on `type === "ball"` for deliveries. |
-| `POST /api/matches/demo/predictions` | Fan token and `{innings,over,bucket}`. Optional round protects stale screens. Buckets are `0-5`, `6-10`, `11+`. |
+| `POST /api/auth/signup` | Create an account with `{email, password, name}` |
+| `POST /api/auth/login` | Log in with `{email, password}`. 8 wrong passwords from one address lock that email for 15 minutes. |
+| `GET /api/auth/me`, `POST /api/auth/logout` | Current user, or log out |
+| `GET /api/matches` | List matches with the live score |
+| `GET /api/matches/demo` | Full match: balls, chat, leaderboard and summaries |
+| `GET /api/matches/demo/balls?since=42` | Balls after number 42 |
+| `WS /ws?matchId=demo&since=42` | Live updates, replaying anything you missed first |
+| `POST /api/matches/demo/predictions` | Predict an over with `{innings, over, bucket}`. Buckets are `0-5`, `6-10` and `11+`. |
 | `GET /api/matches/demo/predictions` | Your predictions and points |
-| `GET /api/matches/demo/leaderboard` | Top 100 fans this round |
-| `GET /api/matches/demo/chat`, `POST /api/matches/demo/chat` | Latest 50 messages. Posting requires a token and `{text}`. |
-| `POST /api/matches/:id/ask` | Send `{question}`. For demo follow-ups, include the previous response’s `round` and `context`. The reply includes `answer`, `source` and either demo `seq` or provider `updated` time. |
-| `POST /api/matches/demo/simulate` | Admin token advances one delivery |
+| `GET /api/matches/demo/leaderboard` | Top 100 fans |
+| `GET`, `POST /api/matches/:id/chat` | Read or send chat messages |
+| `POST /api/matches/:id/ask` | Ask a question with `{question}` |
+| `GET /api/scores` | Real fixtures |
+| `POST /api/studio`, `GET`, `PUT`, `DELETE /api/studio/:id` | Publish, read, update or stop a Studio overlay |
+| `POST /api/matches/demo/simulate` | Admin only: bowl one ball now |
+| `GET /api/health` | Health check |
 
-## Walkthrough notes
+## How it works
 
-**Replay.** The simulator writes a ball and settles the over in one SQLite transaction before broadcasting. Every socket carries a cursor. The hub replays rows strictly after it in batches of 250, then joins the live set synchronously. The browser ignores duplicates and reconnects from its last accepted sequence if there is a gap. Slow clients are disconnected before their buffers grow without bound. The scorecard counts legal deliveries separately from wides and no-balls.
-
-**Predictions.** A write transaction checks the next open over. The first delivery locks the over even if it is a wide. A primary key on round, innings, over and user prevents two accepted picks. An exact bucket earns 10 points, an adjacent bucket 3, and the other bucket 0. A shortened final over settles when the innings ends. Picks for unplayed overs are void.
-
-**AI.** The server sends a factual caption immediately. Inference runs asynchronously and may update that sequence’s commentary. The local model decodes within an allowed set of lines built from that ball. Hosted output must match an allowed line. Questions select a supported intent and the server formats numbers from stored deliveries. Unrecognised questions receive a refusal. The innings summary ranks three computed facts. Chat uses a word filter plus a classifier, with HTTP 422 for blocked content and HTTP 429 after five accepted messages in ten seconds. The filter remains active during model failures or saturation. Small models can miss nuanced abuse.
-
-**Scaling.** `server/hub.ts` optionally relays events through Redis pub/sub. Run two processes on different ports with the same `REDIS_URL`, local database path and VAPID keys. An interval check under the SQLite write lock prevents both processes from advancing the match together. Redis handles fan-out while SQLite handles replay. This configuration is for processes on one host.
-
-At 100,000 fans, socket buffers, outbound bandwidth, reconnect bursts and database contention need separate capacity planning. Split the simulator from horizontally scaled socket servers, move storage to shared Postgres, cache score snapshots and rankings, batch replay, and monitor delivery latency and backpressure. Move inference and push delivery to bounded worker queues. Load-test the deployed link separately.
-
-## Code map
-
-- `client/` contains React panels, browser session state, and WebSocket recovery.
-- `shared/cricket.ts` holds shared types, scorecard calculations and prediction rules.
-- `server/` separates the HTTP contract, auth middleware, database, simulator, hub, notifications and AI.
-- `public/` contains the original stadium artwork, icon, manifest and service worker.
-- `tests/` contains contract, browser, load and Redis checks.
+- **No missed balls.** Every ball gets an increasing number and is saved to SQLite before it's sent. A reconnecting browser says the last number it saw, and the server replays everything after it.
+- **Fair predictions.** Picks close as soon as the over's first ball is bowled, even if it's a wide. The database allows only one pick per fan per over. An exact range scores 10 points, the next range 3, and the far range 0.
+- **AI that can't invent stats.** The AI only works out what you're asking for. The server calculates every number from the stored balls. Commentary appears instantly, and the AI can improve the wording afterwards.
+- **Safe chat.** A word filter plus an AI check blocks abuse, and each fan can send at most 5 messages per 10 seconds.
+- **Scaling.** Redis can share live updates between several server processes. For 100,000 fans you would move to Postgres, split the simulator from the socket servers and add worker queues for AI and push notifications.
