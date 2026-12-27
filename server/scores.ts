@@ -111,13 +111,17 @@ export function createScores(
       return (cached = { ...cached, stale: true, nextCheck: retryAt })
     }
   }
-  async function get() {
+  async function load() {
     if (cached && cached.nextCheck > Date.now()) return cached
     if (Date.now() < retryAt) throw Error('Scores unavailable')
     pending ??= refresh().finally(() => {
       pending = undefined
     })
     return pending
+  }
+  async function get(): Promise<ScoreFeed> {
+    const feed = await load()
+    return { ...feed, refreshIn: Math.max(0, feed.nextCheck - Date.now()) }
   }
   return { get, has: (id: string) => cached?.matches.some((m) => m.id === id) ?? false }
 }

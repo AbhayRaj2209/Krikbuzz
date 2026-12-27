@@ -14,4 +14,6 @@ export type ScoreFeed = {
   stale: boolean
   matches: Fixture[]
   nextCheck: number
+  /** Milliseconds until the next check, so clients don't depend on their own clock. */
+  refreshIn?: number
 }

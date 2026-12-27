@@ -54,7 +54,7 @@ export function useScores() {
         if (done) return
         setFeed(response)
         setError('')
-        delay = Math.min(900000, Math.max(15000, response.nextCheck - Date.now() + 1000))
+        delay = Math.min(900000, Math.max(15000, (response.refreshIn ?? response.nextCheck - Date.now()) + 1000))
         try {
           localStorage.setItem('fixtures', JSON.stringify(response))
         } catch {}
