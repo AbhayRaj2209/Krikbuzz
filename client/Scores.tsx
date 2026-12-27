@@ -9,6 +9,21 @@ import type { ScoreFeed, Fixture } from '../shared/scores'
 import './scores.css'
 import { TeamBadge } from './TeamBadge'
 
+const nations = new Set([
+  'India',
+  'Australia',
+  'England',
+  'South Africa',
+  'New Zealand',
+  'Pakistan',
+  'Sri Lanka',
+  'West Indies',
+  'Bangladesh',
+  'Afghanistan',
+  'Ireland',
+  'Zimbabwe',
+])
+
 function saved<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback
@@ -73,8 +88,11 @@ export function Scores({ feed, full, selected, error, refresh, login, signedIn }
     localStorage.setItem('favourites', JSON.stringify(next))
   }
   const stale = feed?.stale || !!error
+  // Favourites first, then by stage, with full-member international games ahead of domestic ones.
   const priority = (m: Fixture) =>
-    (stars.includes(m.id) ? 0 : 4) + ['Live', 'Scores', 'Fixture', 'Result'].indexOf(m.stage)
+    (stars.includes(m.id) ? 0 : 8) +
+    ['Live', 'Scores', 'Fixture', 'Result'].indexOf(m.stage) * 2 +
+    Number(!m.teams.every((t) => nations.has(t.name.replace(/ Women$/, ''))))
   const matches = [...(feed?.matches ?? [])].sort((a, b) => priority(a) - priority(b))
   const current = matches.find((m) => m.id === selected)
   const show = full
