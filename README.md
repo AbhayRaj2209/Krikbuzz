@@ -6,7 +6,7 @@ A cricket match centre you can run on your own computer. Follow a live India vs 
 
 [Mobile](docs/mobile.png) · [Live scores](docs/scores.png) · [Fan chat](docs/match-chat.png) · [Studio](docs/studio.png) · [Architecture](ARCHITECTURE.md)
 
-**Live demo:** LIVE_URL_HERE
+**Live demo:** https://krikbuzz-1x73.onrender.com
 
 The free host sleeps when nobody is using it, so the first visit can take up to a minute to load.
 
@@ -40,7 +40,7 @@ You can also sign up with any email; every new account is a fan. The admin accou
 | Over predictions and leaderboard | ✅ Done |
 | Real-time fan chat with moderation and rate limits | ✅ Done |
 | Ask the match (AI questions answered from stored balls) | ✅ Done |
-| Real scores from ESPNcricinfo or CricketData | ✅ Done |
+| Real scores from ESPNcricinfo or CricketData | ✅ Done (team scores, refreshed every 30 s; full scorecard links to ESPNcricinfo) |
 | Offline mode and reconnect replay | ✅ Done |
 | Wicket push alerts | ✅ Done (needs HTTPS and browser permission) |
 | Broadcast Studio: scoreboard OCR, umpire signals, recording, OBS overlay | 🧪 Prototype (needs a human to approve changes) |

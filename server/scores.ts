@@ -86,7 +86,8 @@ export function createScores(
   interval = Number(process.env.CRICKET_REFRESH_SECONDS),
 ) {
   const source = key ? 'CricketData' : 'ESPNcricinfo'
-  const ttl = key ? Math.max(60, interval || 900) * 1000 : 120000
+  // The ESPNcricinfo feed allows 30-second caching (Cache-Control: max-age=30).
+  const ttl = key ? Math.max(60, interval || 900) * 1000 : 30000
   let cached: ScoreFeed | undefined
   let pending: Promise<ScoreFeed> | undefined
   let retryAt = 0

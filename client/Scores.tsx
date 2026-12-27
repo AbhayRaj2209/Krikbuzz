@@ -146,6 +146,8 @@ export function Scores({ feed, full, selected, error, refresh, login, signedIn }
             stale={!!stale}
             starred={stars.includes(current.id)}
             pin={() => pin(current.id)}
+            updated={feed.updated}
+            source={feed.source}
             login={login}
             signedIn={signedIn}
           />
@@ -224,8 +226,12 @@ function Game({
   pin,
   starred,
   stale,
+  updated,
+  source,
 }: {
   game: Fixture
+  updated: number
+  source: string
   login: () => void
   signedIn: boolean
   pin: () => void
@@ -311,6 +317,11 @@ function Game({
           <span className="versus">VS</span>
         </div>
         <p className="equation">{game.status}</p>
+        <p className="feedNote">
+          {source} score · updated{' '}
+          {new Date(updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+          {source === 'ESPNcricinfo' && ' · Batters, bowlers and overs are on the full scorecard'}
+        </p>
         <div className="strip row">
           <button aria-pressed={starred} onClick={pin}>
             <Star size={16} />
@@ -322,7 +333,7 @@ function Game({
           </button>
           {game.link && (
             <a href={game.link} target="_blank" rel="noopener noreferrer" className="row">
-              Scorecard <ExternalLink size={15} />
+              Full scorecard <ExternalLink size={15} />
             </a>
           )}
         </div>

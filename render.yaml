@@ -1,4 +1,3 @@
-# One-click deploy on Render: New > Blueprint > pick this repo.
 services:
   - type: web
     name: krikbuzz
@@ -20,7 +19,6 @@ services:
         value: admin@krikbuzz.app
       - key: ADMIN_PASSWORD
         generateValue: true
-      # Optional hosted AI (any OpenAI-compatible API). Without it the app uses rules mode.
       - key: LLM_URL
         sync: false
       - key: LLM_MODEL
