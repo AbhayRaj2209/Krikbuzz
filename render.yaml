@@ -1,0 +1,29 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: krikbuzz
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEMO_EMAIL
+        value: demo@krikbuzz.app
+      - key: DEMO_PASSWORD
+        value: demo-fan-2026
+      - key: ADMIN_EMAIL
+        value: admin@krikbuzz.app
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      # Optional hosted AI (any OpenAI-compatible API). Without it the app uses rules mode.
+      - key: LLM_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_KEY
+        sync: false

@@ -36,6 +36,18 @@ const attempts = new Map<string, { count: number; reset: number }>()
 const maxFailures = 8
 const failureWindow = 15 * 60000
 
+// Optional shared test account for evaluators, recreated on hosts with temporary disks.
+export async function ensureFan(store: Store, email?: string, password?: string) {
+  if (!email || !password) return
+  const fan = login.parse({ email, password })
+  if (!store.one('SELECT 1 FROM users WHERE email=?', fan.email))
+    store.run(
+      "INSERT INTO users(email,name,password,role) VALUES(?,'Demo Fan',?,'fan')",
+      fan.email,
+      await passwordHash(password),
+    )
+}
+
 export function auth(store: Store) {
   const router = Router()
   const blocked = (key: string) => {

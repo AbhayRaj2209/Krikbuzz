@@ -31,6 +31,8 @@ export function createApp(
   const { router, requireUser } = auth(store)
   const root = '/api/matches/:id'
   app.disable('x-powered-by')
+  // Behind a host's proxy (Render, Fly), read the real client address for login limits.
+  app.set('trust proxy', 'loopback, uniquelocal')
   app.use((_req, res, next) => {
     // No X-Frame-Options: producers may embed the overlay page in other tools.
     res.set({
